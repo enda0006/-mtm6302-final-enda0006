@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Keep track of upcoming entertainment events with Release Radar.">
+  <title>Release Radar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="#dashboard" class="logo">
+        <span class="logo-icon">R</span>
+        <span>Release Radar</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#add-event">Add Event</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="dashboard">
+
+    <!-- Welcome section -->
+    <section class="welcome-section container">
+      <p class="eyebrow">YOUR PERSONAL EVENT TRACKER</p>
+      <h1>Never miss what's next.</h1>
+      <p class="welcome-text">
+        Keep track of upcoming releases and events all in one place.
+        Add your events, set reminders, and stay up to date.
+      </p>
+    </section>
+
+    <!-- Dashboard layout -->
+    <div class="container dashboard-layout">
+
+      <!-- Add event form -->
+      <section class="add-event-section" id="add-event">
+        <h2 class="section-heading">Create a new event</h2>
+        <p class="section-description">
+          Add something you're looking forward to.
+        </p>
+
+        <form id="event-form">
+
+          <div class="form-group">
+            <label for="event-title">Event title</label>
+            <input
+              type="text"
+              id="event-title"
+              name="title"
+              placeholder="e.g. GTA VI Release"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="event-date">Event date</label>
+            <input
+              type="date"
+              id="event-date"
+              name="date"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="event-description">
+              Description <span>(optional)</span>
+            </label>
+            <textarea
+              id="event-description"
+              name="description"
+              placeholder="Add a few details about your event..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="event-reminder">Reminder</label>
+            <select id="event-reminder" name="reminder">
+              <option value="No reminder">No reminder</option>
+              <option value="On the day">On the day</option>
+              <option value="1 day before">1 day before</option>
+              <option value="1 week before">1 week before</option>
+            </select>
+          </div>
+
+          <button type="submit" class="button button-primary">
+            Add event
+          </button>
+
+        </form>
+      </section>
+
+      <!-- Upcoming events -->
+      <section class="dashboard-section" id="upcoming-events">
+
+        <div class="events-heading">
+          <h2 class="section-heading">Upcoming events</h2>
+          <a href="#add-event" class="button button-primary">
+            + Add event
+          </a>
+        </div>
+
+        <!-- Search -->
+        <div class="search-wrapper">
+          <label for="search-input" class="visually-hidden">
+            Search your events
+          </label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search your events..."
+          >
+        </div>
+
+        <!-- Feedback messages -->
+        <div class="feedback-area" aria-live="polite">
+          <p class="feedback success-message" id="success-message" hidden>
+            Event added successfully!
+          </p>
+
+          <p class="feedback error-message" id="error-message" role="alert" hidden>
+            Please enter an event title and a valid date.
+          </p>
+        </div>
+
+        <!-- Empty state -->
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon">📅</span>
+          <h3>No events added yet</h3>
+          <p>Start keeping track of the things you're looking forward to.</p>
+          <a href="#add-event" class="button button-primary">
+            Add your first event
+          </a>
+        </div>
+
+        <!-- No search results -->
+        <p class="no-results" id="no-results" hidden>
+          No matching events found.
+        </p>
+
+        <!-- Event cards -->
+        <div class="event-grid" id="event-list">
+
+          <!-- Sample event 1 -->
+          <article class="event-card">
+            <div class="event-date">
+              <span class="date-month">MAY</span>
+              <span class="date-day">21</span>
+            </div>
+
+            <div class="event-details">
+              <span class="event-tag">GAME RELEASE</span>
+              <h3>Grand Theft Auto VI</h3>
+              <p>A highly anticipated upcoming game release.</p>
+              <span class="event-full-date">May 21, 2027</span>
+
+              <button class="delete-button" type="button">
+                Delete
+              </button>
+            </div>
+          </article>
+
+          <!-- Sample event 2 -->
+          <article class="event-card">
+            <div class="event-date">
+              <span class="date-month">JUN</span>
+              <span class="date-day">15</span>
+            </div>
+
+            <div class="event-details">
+              <span class="event-tag">PERSONAL EVENT</span>
+              <h3>Summer Movie Night</h3>
+              <p>An evening to enjoy a movie with friends.</p>
+              <span class="event-full-date">June 15, 2027</span>
+
+              <button class="delete-button" type="button">
+                Delete
+              </button>
+            </div>
+          </article>
+
+          <!-- Sample event 3 -->
+          <article class="event-card">
+            <div class="event-date">
+              <span class="date-month">JUL</span>
+              <span class="date-day">08</span>
+            </div>
+
+            <div class="event-details">
+              <span class="event-tag">ALBUM RELEASE</span>
+              <h3>New Album Release</h3>
+              <p>A new album I've been looking forward to.</p>
+              <span class="event-full-date">July 8, 2027</span>
+
+              <button class="delete-button" type="button">
+                Delete
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Release Radar. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
