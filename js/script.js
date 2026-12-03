@@ -1,0 +1,321 @@
+/* RELEASE RADAR
+MTM6302 - MILESTONE 3
+JAVASCRIPT IMPLEMENTATION PLAN */
+
+/*
+PROJECT PURPOSE:
+Release Radar allows users to manually add and keep track of
+upcoming entertainment events. Users can search for events,
+choose reminders, and delete saved events.
+
+TECHNOLOGY:
+- HTML
+- CSS
+- JavaScript
+- Browser Local Storage
+
+No external API or database is needed.
+
+STATUS:
+The HTML and CSS interface has been prepared.
+The JavaScript features described below are planned
+and have not all been fully implemeted yet.
+*/
+
+
+/* 1. APPLICATION DATA AND VARIABLES */
+
+// Create an array to store all the events.
+let events = [];
+
+// Store the text currently entered in the search field.
+let searchQuery = "";
+
+// Store the Local Storage key used to save events.
+const STORAGE_KEY = "releaseRadarEvents";
+
+/*
+EVENT OBJECT STRUCTURE:
+
+Each event will be saved as an object containing:
+
+{
+  id: Date.now(),
+  title: "GTA VI",
+  date: "2027-05-21",
+  description: "Upcoming game release",
+  reminder: "1 day before"
+}
+
+- id: A unique identifier used to find and delete an event.
+- title: The name of the event.
+- date: The event date in YYYY-MM-DD format.
+- description: Extra information about the event (optional).
+- reminder: The reminder option selected by the user.
+
+All event objects will be stored together in the events array.
+*/
+
+
+/*  2. SELECT HTML ELEMENTS */
+
+// Select the event form.
+const eventForm = document.querySelector("#event-form");
+
+// Select the different form fields.
+const titleInput = document.querySelector("#event-title");
+const dateInput = document.querySelector("#event-date");
+const descriptionInput = document.querySelector("#event-description");
+const reminderInput = document.querySelector("#event-reminder");
+
+// Select the search field and event list.
+const searchInput = document.querySelector("#search-input");
+const eventList = document.querySelector("#event-list");
+
+// Select the messages shown to the user.
+const successMessage = document.querySelector("#success-message");
+const errorMessage = document.querySelector("#error-message");
+
+// Select the different interface states.
+const emptyState = document.querySelector("#empty-state");
+const noResults = document.querySelector("#no-results");
+
+
+/* 3. LOAD SAVED EVENTS */
+
+// FUNCTION: loadEvents()
+// PURPOSE: Get previously saved events from Local Storage.
+//
+// IMPLEMENTATION STEPS:
+// 1. Check Local Storage for data saved under STORAGE_KEY.
+// 2. If data exists, convert the JSON string back into a JavaScript array.
+// 3. Store the restored array in the events variable.
+// 4. If there is no saved data, start with an empty array.
+// 5. If the saved data cannot be read or converted, handle the
+//    error and start with an empty array.
+// 6. Make sure the application still loads if there are no saved events.
+//
+// This lets users see their saved events when they come back
+// to the application in the same browser.
+
+
+/* 4. SAVE EVENTS */
+
+// FUNCTION: saveEvents()
+// PURPOSE: Save the current events array in Local Storage.
+//
+// IMPLEMENTATION STEPS:
+// 1. Convert the events array into a JSON string.
+// 2. Save the JSON string using STORAGE_KEY.
+// 3. If saving fails, handle the error and inform the user.
+// 4. Call this function whenever the saved events change.
+//
+// Local Storage keeps events available after refreshing or
+// reopening the application in the same browser and device.
+
+
+/* 5. DISPLAY AND UPDATE EVENTS */
+
+// FUNCTION: renderEvents()
+// PURPOSE: Display the event cards and keep the interface updated.
+//
+// IMPLEMENTATION STEPS:
+// 1. Clear the existing event cards from the event list.
+// 2. Check if the events array contains any events.
+// 3. If the array is empty:
+//    - Display the "No events added yet" message.
+//    - Hide the event cards and no-results message.
+//    - Stop displaying event cards.
+// 4. If events exist:
+//    - Hide the empty state.
+// 5. Compare each event title with the current search query.
+// 6. If the search field is empty, display all saved events.
+// 7. If the search field contains text:
+//    - Convert the search query and event titles to lowercase.
+//    - Find titles that contain the search text.
+//    - This allows users to search using part of a title and
+//      without worrying about uppercase or lowercase letters.
+// 8. If no events match the search:
+//    - Display "No matching events found."
+//    - Hide the event cards.
+// 9. For each matching event, create an event card containing:
+//    - Event date.
+//    - Event title.
+//    - Event description, if provided.
+//    - Selected reminder information, if needed.
+//    - A Delete button.
+// 10. Give each Delete button the ID of its event.
+// 11. Add the generated cards to the event list.
+// 12. Keep the interface updated whenever the events change.
+//
+// The event cards will be created using JavaScript instead
+// of keeping the sample cards in the HTML.
+
+
+/* 6. ADD A NEW EVENT */
+
+// FUNCTION: addEvent()
+// PURPOSE: Get the form information, check it and save a new event.
+//
+// IMPLEMENTATION STEPS:
+// 1. Listen for the event form submission.
+// 2. Prevent the browser from refreshing the page.
+// 3. Read the title, date, description and reminder values.
+// 4. Remove any extra spaces from the event title.
+// 5. Check that the title is not empty.
+// 6. Check that a date has been entered.
+// 7. Check that the date is valid and is today or in the future.
+// 8. If validation fails:
+//    - Display the error message.
+//    - Do not add the event.
+//    - Stop the function.
+// 9. If validation passes:
+//    - Create a new event object.
+//    - Generate a unique ID for the event.
+//    - Include the title, date, description and reminder.
+// 10. Add the new object to the events array.
+// 11. Save the updated array to Local Storage.
+// 12. Clear the form fields.
+// 13. Display the success message.
+// 14. Refresh the event list to show the new event.
+// 15. Hide any previous error or no-results messages.
+
+
+/*  7. VALIDATE EVENT DATES */
+
+// FUNCTION: validateEventDate()
+// PURPOSE: Make sure the event date is valid.
+//
+// IMPLEMENTATION STEPS:
+// 1. Read the date entered by the user.
+// 2. Check that a date has been selected.
+// 3. Compare the selected date with today's date.
+// 4. Do not allow dates earlier than today.
+// 5. Accept today's date and future dates.
+// 6. Return whether the date is valid.
+//
+// The date input should also use today's date as its
+// minimum allowed value when the application starts.
+
+
+/* 8. SEARCH SAVED EVENTS */
+
+// FUNCTION: searchEvents()
+// PURPOSE: Filter the event list as the user types.
+//
+// IMPLEMENTATION STEPS:
+// 1. Listen for input in the search field.
+// 2. Read the current search text.
+// 3. Convert the search text to lowercase.
+// 4. Store it in the searchQuery variable.
+// 5. Call renderEvents() to refresh the event list.
+// 6. Display only event titles that contain the search text.
+// 7. If nothing matches, display the no-results message.
+// 8. If the search field is cleared, display all saved events.
+//
+// Search should update right away without needing a button click.
+
+
+/* 9. DELETE AN EVENT */
+
+// FUNCTION: deleteEvent(id)
+// PURPOSE: Remove an event selected by the user.
+//
+// IMPLEMENTATION STEPS:
+// 1. Receive the unique ID of the selected event.
+// 2. Find the event that matches that ID.
+// 3. Display a browser confirmation message using confirm().
+// 4. If the user selects Cancel:
+//    - Stop the function.
+//    - Keep the event in the array.
+// 5. If the user selects OK:
+//    - Remove the selected event from the events array.
+//    - Save the updated array to Local Storage.
+//    - Refresh the event list.
+// 6. If no events remain, display the empty state.
+//
+// The event should only be deleted after the user confirms.
+
+
+/* 10. EVENT REMINDERS */
+
+// FUNCTION: checkReminders()
+// PURPOSE: Check if any saved event reminders are due.
+//
+// IMPLEMENTATION STEPS:
+// 1. Run this function when the application opens.
+// 2. Check each saved event.
+// 3. Ignore events where the reminder is "No reminder".
+// 4. Calculate the reminder date based on the selected option:
+//    - On the day: event date.
+//    - 1 day before: one day before the event.
+//    - 1 week before: seven days before the event.
+// 5. Compare the calculated reminder date with today's date.
+// 6. If a reminder is due, display an in-app reminder message.
+// 7. Do not send push notifications or emails.
+//
+// Reminders will only show when the user opens the application
+// on the date their reminder is due.
+
+
+/* 11. CLEAR SAVED DATA */
+
+// PURPOSE: Handle situations where saved event data is removed.
+//
+// IMPLEMENTATION STEPS:
+// 1. Check Local Storage when the application starts.
+// 2. If the STORAGE_KEY does not exist, use an empty events array.
+// 3. If the user clears the browser's site data, previously saved
+//    events will no longer be available.
+// 4. When the application is opened again, display the empty state.
+// 5. If Local Storage contains invalid data, handle the error
+//    and start with an empty events array.
+//
+// No separate Clear All button is included because it is not
+// part of the aproved project scope.
+
+
+/* 12. DOM EVENT LISTENERS */
+
+// EVENT: Event form submission.
+//
+// IMPLEMENTATION STEPS:
+// 1. Listen for the form submit event.
+// 2. Prevent the default page refresh.
+// 3. Call addEvent() to read, validate and save the event.
+
+
+// EVENT: Search input.
+//
+// IMPLEMENTATION STEPS:
+// 1. Listen for the input event.
+// 2. Call searchEvents() whenever the user types.
+// 3. Refresh the displayed event cards.
+
+
+// EVENT: Delete button clicks.
+//
+// IMPLEMENTATION STEPS:
+// 1. Listen for clicks on the event list.
+// 2. Check whether the clicked element is a Delete button.
+// 3. Read the event ID connected to that button.
+// 4. Call deleteEvent() with the selected event ID.
+//
+// Use event delegation so Delete buttons created later
+// by JavaScript will also work.
+
+
+/* 13. APPLICATION STARTUP */
+
+// When the page first loads:
+//
+// 1. Set the minimum allowed event date to today.
+// 2. Call loadEvents() to retrieve saved event information.
+// 3. Call renderEvents() to display the current application state.
+// 4. Call checkReminders() to check for reminders due today.
+//
+// If there are no saved events, display the empty state.
+// If saved events exist, display the saved event cards.
+//
+// The application should be ready for the user to add,
+// search and manage events.
