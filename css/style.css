@@ -1,0 +1,462 @@
+/* 1. General styles */
+
+:root {
+  --background: #111318;
+  --surface: #1b1e26;
+  --surface-light: #242936;
+  --text: #f5f6fa;
+  --muted: #a5aaba;
+  --accent: #668cff;
+  --accent-hover: #4e75e8;
+  --border: #343a49;
+  --danger: #ff7777;
+  --success: #7ed6a5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: min(100% - 40px, 1200px);
+  margin: 0 auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 2. Header and navigation */
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.site-header .container {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.logo-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.main-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  color: var(--accent);
+}
+
+/* 3. Welcome section */
+
+.welcome-section {
+  padding: 55px 0 40px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.welcome-section h1 {
+  max-width: 700px;
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.15;
+}
+
+.welcome-text {
+  max-width: 600px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+/* 4. Main dashboard layout */
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  padding-bottom: 60px;
+}
+
+.add-event-section,
+.dashboard-section {
+  min-width: 0;
+}
+
+.section-heading {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+}
+
+.section-description {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* 5. Event form */
+
+#event-form {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select,
+.search-wrapper input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+.form-group textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus,
+.search-wrapper input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder,
+.search-wrapper input::placeholder {
+  color: var(--muted);
+}
+
+/* 6. Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.button-primary:hover {
+  background: var(--accent-hover);
+}
+
+.button:focus-visible,
+.delete-button:focus-visible,
+.main-nav a:focus-visible,
+.logo:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+/* 7. Events section */
+
+.events-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.events-heading .section-heading {
+  margin: 0;
+}
+
+.search-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.search-wrapper input {
+  padding-left: 16px;
+}
+
+.feedback-area {
+  margin-bottom: 18px;
+}
+
+.feedback {
+  padding: 12px 15px;
+  border-radius: 8px;
+}
+
+.success-message {
+  background: #173b2a;
+  color: var(--success);
+}
+
+.error-message {
+  background: #482424;
+  color: var(--danger);
+}
+
+/* 8. Empty and no-results states */
+
+.empty-state,
+.no-results {
+  padding: 35px 20px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state h3 {
+  margin: 10px 0 5px;
+  color: var(--text);
+}
+
+.empty-state p {
+  margin: 0 0 18px;
+}
+
+.empty-icon {
+  font-size: 2rem;
+}
+
+
+/* 9. Event cards */
+
+.event-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.event-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.event-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 62px;
+  min-height: 72px;
+  border-radius: 10px;
+  background: var(--surface-light);
+}
+
+.date-month {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.date-day {
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.event-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.event-details h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.event-details p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.event-full-date {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.delete-button {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--danger);
+  font: inherit;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: #482424;
+}
+
+/* 10. Footer */
+
+.site-footer {
+  padding: 25px 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+/* 11. Desktop responsive layout */
+
+@media (min-width: 900px) {
+  .dashboard-layout {
+    grid-template-columns: 340px minmax(0, 1fr);
+    align-items: start;
+    gap: 40px;
+  }
+
+  .event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .welcome-section {
+    padding-top: 70px;
+    padding-bottom: 50px;
+  }
+}
+
+/* 12. Smaller phone adjustments */
+
+@media (max-width: 480px) {
+  .container {
+    width: min(100% - 28px, 1200px);
+  }
+
+  .site-header .container {
+    min-height: 68px;
+  }
+
+  .main-nav {
+    gap: 12px;
+  }
+
+  .main-nav a {
+    font-size: 0.85rem;
+  }
+
+  #event-form {
+    padding: 18px;
+  }
+
+  .event-card {
+    padding: 15px;
+    gap: 12px;
+  }
+}
