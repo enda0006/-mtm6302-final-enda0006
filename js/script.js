@@ -108,6 +108,41 @@ const noResults = document.querySelector("#no-results");
 // This lets users see their saved events when they come back
 // to the application in the same browser.
 
+// Retrieve previously saved events from Local Storage.
+function loadEvents() {
+
+  const savedEvents = localStorage.getItem(STORAGE_KEY);
+
+  // Check if saved events exist.
+  if (savedEvents) {
+
+    try {
+
+      // Convert saved JSON data into a JavaScript array.
+      events = JSON.parse(savedEvents);
+
+      // Make sure the saved data is an array.
+      if (!Array.isArray(events)) {
+        events = [];
+      }
+
+    } catch (error) {
+
+      // Use an empty array if the saved data is invalid.
+      events = [];
+
+      console.error("Unable to load saved events:", error);
+    }
+
+  } else {
+
+    // Start with an empty array if no events are saved.
+    events = [];
+
+  }
+
+}
+
 
 /* 4. SAVE EVENTS */
 
