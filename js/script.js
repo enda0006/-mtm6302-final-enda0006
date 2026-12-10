@@ -201,7 +201,131 @@ function saveEvents() {
 //
 // The event cards will be created using JavaScript instead
 // of keeping the sample cards in the HTML.
+// Display event cards and update the interface.
+function renderEvents() {
 
+  // Get the elements needed to display events.
+  const eventList = document.getElementById("event-list");
+  const emptyState = document.getElementById("empty-state");
+  const noResults = document.getElementById("no-results");
+  const searchInput = document.getElementById("search-input");
+
+  // Clear the existing event cards.
+  eventList.innerHTML = "";
+
+  // Check if there are no saved events.
+  if (events.length === 0) {
+
+    emptyState.hidden = false;
+    noResults.hidden = true;
+
+    return;
+  }
+
+  // Hide the empty state when events exist.
+  emptyState.hidden = true;
+
+  // Get the search text and convert it to lowercase.
+ searchQuery = searchInput.value.trim().toLowerCase();
+
+  // Filter events based on their titles.
+  const filteredEvents = events.filter(function(event) {
+    return event.title.toLowerCase().includes(searchQuery);
+  });
+
+  // Check if any events match the search.
+  if (filteredEvents.length === 0) {
+
+    noResults.hidden = false;
+
+    return;
+
+  } else {
+
+    noResults.hidden = true;
+
+  }
+
+  // Create a card for each matching event.
+  filteredEvents.forEach(function(event) {
+
+    // Create the event card.
+    const eventCard = document.createElement("article");
+    eventCard.className = "event-card";
+
+    // Create the date section.
+    const eventDate = document.createElement("div");
+    eventDate.className = "event-date";
+
+    const date = new Date(event.date + "T00:00:00");
+
+    const dateMonth = document.createElement("span");
+    dateMonth.className = "date-month";
+    dateMonth.textContent = date.toLocaleDateString("en-CA", {
+      month: "short"
+    });
+
+    const dateDay = document.createElement("span");
+    dateDay.className = "date-day";
+    dateDay.textContent = date.getDate();
+
+    eventDate.append(dateMonth, dateDay);
+
+    // Create the event details section.
+    const eventDetails = document.createElement("div");
+    eventDetails.className = "event-details";
+
+    const eventTitle = document.createElement("h3");
+    eventTitle.textContent = event.title;
+
+    const eventFullDate = document.createElement("span");
+    eventFullDate.className = "event-full-date";
+    eventFullDate.textContent = date.toLocaleDateString("en-CA", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+
+    eventDetails.append(eventTitle);
+
+    // Display the description if one was provided.
+    if (event.description) {
+
+      const eventDescription = document.createElement("p");
+      eventDescription.textContent = event.description;
+
+      eventDetails.append(eventDescription);
+    }
+
+    eventDetails.append(eventFullDate);
+
+    // Display the reminder if one was selected.
+    if (event.reminder && event.reminder !== "No reminder") {
+
+      const eventReminder = document.createElement("p");
+      eventReminder.textContent = "Reminder: " + event.reminder;
+
+      eventDetails.append(eventReminder);
+    }
+
+    // Create the Delete button.
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "delete-button";
+    deleteButton.textContent = "Delete";
+    deleteButton.dataset.eventId = event.id;
+
+    eventDetails.append(deleteButton);
+
+    // Add the date and details to the event card.
+    eventCard.append(eventDate, eventDetails);
+
+    // Add the completed card to the event list.
+    eventList.append(eventCard);
+
+  });
+
+}
 
 /* 6. ADD A NEW EVENT */
 
