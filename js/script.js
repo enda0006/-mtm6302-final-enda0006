@@ -157,6 +157,12 @@ function loadEvents() {
 //
 // Local Storage keeps events available after refreshing or
 // reopening the application in the same browser and device.
+// Save the current events array to Local Storage.
+function saveEvents() {
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+
+}
 
 
 /* 5. DISPLAY AND UPDATE EVENTS */
