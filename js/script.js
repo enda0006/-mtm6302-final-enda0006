@@ -81,7 +81,8 @@ const reminderInput = document.querySelector("#event-reminder");
 // Select the search field and event list.
 const searchInput = document.querySelector("#search-input");
 const eventList = document.querySelector("#event-list");
-
+// Select the Clear Saved Events button.
+const clearEventsButton = document.querySelector("#clear-events-button");
 // Select the messages shown to the user.
 const successMessage = document.querySelector("#success-message");
 const errorMessage = document.querySelector("#error-message");
@@ -355,6 +356,64 @@ function renderEvents() {
 // 14. Refresh the event list to show the new event.
 // 15. Hide any previous error or no-results messages.
 
+// Get the form information, validate it, and save a new event.
+function addEvent(event) {
+
+  // Prevent the page from refreshing when the form is submitted.
+  event.preventDefault();
+
+  // Get the values entered in the form.
+  const title = titleInput.value.trim();
+  const date = dateInput.value;
+  const description = descriptionInput.value.trim();
+  const reminder = reminderInput.value;
+
+  // Hide previous feedback messages.
+  successMessage.hidden = true;
+  errorMessage.hidden = true;
+
+  // Check that the event title is not empty.
+  if (title === "") {
+    errorMessage.textContent = "Please enter an event title.";
+    errorMessage.hidden = false;
+    return;
+  }
+
+  // Validate the selected event date.
+  if (!validateEventDate(date)) {
+    errorMessage.textContent = "Please select today or a future date.";
+    errorMessage.hidden = false;
+    return;
+  }
+
+  // Create a new event object.
+  const newEvent = {
+    id: Date.now().toString(),
+    title: title,
+    date: date,
+    description: description,
+    reminder: reminder
+  };
+
+  // Add the new event to the events array.
+  events.push(newEvent);
+
+  // Save the updated events array to Local Storage.
+  saveEvents();
+
+  // Clear the form fields.
+  eventForm.reset();
+
+  // Display the success message.
+  successMessage.textContent = "Event added successfully!";
+  successMessage.hidden = false;
+
+  // Refresh the event list.
+  renderEvents();
+
+  // Hide the no-results message.
+  noResults.hidden = true;
+}
 
 /*  7. VALIDATE EVENT DATES */
 
@@ -372,6 +431,40 @@ function renderEvents() {
 // The date input should also use today's date as its
 // minimum allowed value when the application starts.
 
+// Check whether an event date is valid.
+function validateEventDate(date) {
+
+  // Check that a date has been entered.
+  if (!date) {
+    return false;
+  }
+
+  // Get today's date.
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  // Convert the selected date into a Date object.
+  const selectedDate = new Date(date + "T00:00:00");
+
+  // Accept today and future dates only.
+  return !isNaN(selectedDate.getTime()) && selectedDate >= today;
+}
+
+
+// Set today as the minimum selectable event date.
+function setMinimumEventDate() {
+
+  // Get today's date.
+  const today = new Date();
+
+  // Format today's date as YYYY-MM-DD.
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  // Set the minimum date on the event date input.
+  dateInput.min = `${year}-${month}-${day}`;
+}
 
 /* 8. SEARCH SAVED EVENTS */
 
@@ -390,6 +483,15 @@ function renderEvents() {
 //
 // Search should update right away without needing a button click.
 
+// Filter the event list based on the search input.
+function searchEvents() {
+
+  // Get the search text and convert it to lowercase.
+  searchQuery = searchInput.value.trim().toLowerCase();
+
+  // Refresh the displayed event cards.
+  renderEvents();
+}
 
 /* 9. DELETE AN EVENT */
 
@@ -411,6 +513,29 @@ function renderEvents() {
 //
 // The event should only be deleted after the user confirms.
 
+// Remove an event after the user confirms deletion.
+function deleteEvent(id) {
+
+  // Ask the user to confirm deletion.
+  const confirmed = confirm("Are you sure you want to delete this event?");
+
+  // Stop if the user cancels.
+  if (!confirmed) {
+    return;
+  }
+
+  // Remove the selected event from the events array.
+  events = events.filter(function(event) {
+    return event.id !== id;
+  });
+
+  // Save the updated events array.
+  saveEvents();
+
+  // Refresh the event list.
+  renderEvents();
+
+}
 
 /* 10. EVENT REMINDERS */
 
@@ -431,6 +556,42 @@ function renderEvents() {
 //
 // Reminders will only show when the user opens the application
 // on the date their reminder is due.
+
+// Check whether any saved event reminders are due.
+function checkReminders() {
+
+  // Get today's date.
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  // Check each saved event.
+  events.forEach(function(event) {
+
+    // Ignore events without a reminder.
+    if (!event.reminder || event.reminder === "No reminder") {
+      return;
+    }
+
+    // Get the event date.
+    const eventDate = new Date(event.date + "T00:00:00");
+
+    // Calculate the reminder date.
+    const reminderDate = new Date(eventDate);
+
+    if (event.reminder === "1 day before") {
+      reminderDate.setDate(reminderDate.getDate() - 1);
+    } else if (event.reminder === "1 week before") {
+      reminderDate.setDate(reminderDate.getDate() - 7);
+    }
+
+    // Check whether the reminder is due today.
+    if (reminderDate.getTime() === today.getTime()) {
+      alert("Reminder: " + event.title + " is coming up!");
+    }
+
+  });
+
+}
 
 
 /* 11. CLEAR SAVED DATA */
@@ -462,6 +623,8 @@ function renderEvents() {
 
 
 // EVENT: Search input.
+// Listen for changes in the search field.
+searchInput.addEventListener("input", searchEvents);
 //
 // IMPLEMENTATION STEPS:
 // 1. Listen for the input event.
@@ -470,6 +633,20 @@ function renderEvents() {
 
 
 // EVENT: Delete button clicks.
+// Listen for clicks on Delete buttons.
+eventList.addEventListener("click", function(event) {
+
+  // Check whether the clicked element is a Delete button.
+  if (event.target.classList.contains("delete-button")) {
+
+    // Get the ID of the event to delete.
+    const eventId = event.target.dataset.eventId;
+
+    // Delete the selected event.
+    deleteEvent(eventId);
+  }
+
+});
 //
 // IMPLEMENTATION STEPS:
 // 1. Listen for clicks on the event list.
@@ -482,6 +659,12 @@ function renderEvents() {
 
 
 // EVENT: Add Event button click.
+// Show the Add Event form when the button is clicked.
+toggleFormButton.addEventListener("click", function() {
+  eventFormContainer.hidden = false;
+  dashboardLayout.classList.add("form-open");
+  toggleFormButton.setAttribute("aria-expanded", "true");
+});
 //
 // IMPLEMENTATION STEPS:
 // 1. Listen for clicks on the Add Event button.
@@ -492,6 +675,14 @@ function renderEvents() {
 
 
 // EVENT: Cancel button click.
+// Hide the Add Event form when Cancel is clicked.
+cancelFormButton.addEventListener("click", function() {
+  eventFormContainer.hidden = true;
+  dashboardLayout.classList.remove("form-open");
+  toggleFormButton.setAttribute("aria-expanded", "false");
+});
+// Listen for clicks on the Clear Saved Events button.
+clearEventsButton.addEventListener("click", clearSavedEvents);
 //
 // IMPLEMENTATION STEPS:
 // 1. Listen for clicks on the Cancel button.
@@ -500,9 +691,59 @@ function renderEvents() {
 // 4. Change aria-expanded to false.
 // 5. Return the user to the dashboard without submitting the form.
 
+// Listen for event form submissions.
+eventForm.addEventListener("submit", addEvent);
+// Clear all saved events after user confirmation.
+function clearSavedEvents() {
+
+  // Check whether there are any events to clear.
+  if (events.length === 0) {
+    return;
+  }
+
+  // Ask the user to confirm clearing all events.
+  const confirmed = confirm("Are you sure you want to clear all saved events?");
+
+  // Stop if the user cancels.
+  if (!confirmed) {
+    return;
+  }
+
+  // Empty the events array.
+  events = [];
+
+  // Remove only Release Radar's saved events from Local Storage.
+  localStorage.removeItem(STORAGE_KEY);
+
+  // Clear the search field.
+  searchInput.value = "";
+  searchQuery = "";
+
+  // Hide previous feedback messages.
+  successMessage.hidden = true;
+  errorMessage.hidden = true;
+
+  // Refresh the event list.
+  renderEvents();
+}
 
 /* 13. APPLICATION STARTUP */
+// Set today's date as the minimum allowed date.
+setMinimumEventDate();
 
+// Load saved events from Local Storage.
+loadEvents();
+
+// Display the saved events.
+renderEvents();
+
+// Check whether any reminders are due today.
+checkReminders();
+
+// Keep the Add Event form hidden when the app first opens.
+eventFormContainer.hidden = true;
+dashboardLayout.classList.remove("form-open");
+toggleFormButton.setAttribute("aria-expanded", "false");
 // When the page first loads:
 //
 // 1. Set the minimum allowed event date to today.
