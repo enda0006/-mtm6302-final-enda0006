@@ -83,6 +83,7 @@ const searchInput = document.querySelector("#search-input");
 const eventList = document.querySelector("#event-list");
 // Select the Clear Saved Events button.
 const clearEventsButton = document.querySelector("#clear-events-button");
+const emptyStateAddButton = document.querySelector("#empty-state a");
 // Select the messages shown to the user.
 const successMessage = document.querySelector("#success-message");
 const errorMessage = document.querySelector("#error-message");
@@ -683,6 +684,15 @@ cancelFormButton.addEventListener("click", function() {
 });
 // Listen for clicks on the Clear Saved Events button.
 clearEventsButton.addEventListener("click", clearSavedEvents);
+emptyStateAddButton.addEventListener("click", function(event) {
+  event.preventDefault();
+
+  eventFormContainer.hidden = false;
+  dashboardLayout.classList.add("form-open");
+  toggleFormButton.setAttribute("aria-expanded", "true");
+
+  titleInput.focus();
+});
 //
 // IMPLEMENTATION STEPS:
 // 1. Listen for clicks on the Cancel button.
