@@ -59,6 +59,16 @@ All event objects will be stored together in the events array.
 
 /*  2. SELECT HTML ELEMENTS */
 
+// Select the Add Event button.
+const toggleFormButton = document.querySelector("#toggle-form-button");
+
+// Select the dashboard layout.
+const dashboardLayout = document.querySelector(".dashboard-layout");
+
+// Select the form container and Cancel button.
+const eventFormContainer = document.querySelector("#event-form-container");
+const cancelFormButton = document.querySelector("#cancel-form-button");
+
 // Select the event form.
 const eventForm = document.querySelector("#event-form");
 
@@ -275,6 +285,7 @@ const noResults = document.querySelector("#no-results");
 // part of the aproved project scope.
 
 
+
 /* 12. DOM EVENT LISTENERS */
 
 // EVENT: Event form submission.
@@ -305,6 +316,26 @@ const noResults = document.querySelector("#no-results");
 // by JavaScript will also work.
 
 
+// EVENT: Add Event button click.
+//
+// IMPLEMENTATION STEPS:
+// 1. Listen for clicks on the Add Event button.
+// 2. Remove the hidden attribute from the form container.
+// 3. Add the "form-open" class to the dashboard layout.
+// 4. Change aria-expanded to true.
+// 5. Allow the user to access the event form.
+
+
+// EVENT: Cancel button click.
+//
+// IMPLEMENTATION STEPS:
+// 1. Listen for clicks on the Cancel button.
+// 2. Add the hidden attribute back to the form container.
+// 3. Remove the "form-open" class from the dashboard layout.
+// 4. Change aria-expanded to false.
+// 5. Return the user to the dashboard without submitting the form.
+
+
 /* 13. APPLICATION STARTUP */
 
 // When the page first loads:
@@ -319,3 +350,24 @@ const noResults = document.querySelector("#no-results");
 //
 // The application should be ready for the user to add,
 // search and manage events.
+// 5. Make sure the Add Event form is hidden when the page loads.
+// 6. Set aria-expanded on the Add Event button to false.
+
+/* 14. OPEN AND CLOSE THE ADD EVENT FORM */
+
+// PURPOSE: Allow users to show or hide the Add Event form.
+
+// FUNCTION: toggleEventForm()
+// IMPLEMENTATION STEPS:
+// 1. Listen for clicks on the Add Event button.
+// 2. Remove the hidden attribute from the form container.
+// 3. Add the "form-open" class to the dashboard layout.
+// 4. Update aria-expanded to true.
+// 5. When the Cancel button is clicked:
+//    - Hide the form container.
+//    - Remove the "form-open" class from the dashboard layout.
+//    - Update aria-expanded to false.
+// 6. Keep the form hidden when the application first opens.
+
+// This keeps the dashboard focused on upcoming events
+// until the user decides to add a new event.

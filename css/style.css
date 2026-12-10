@@ -140,6 +140,10 @@ body {
   padding-bottom: 60px;
 }
 
+.dashboard-layout:not(.form-open) .add-event-section {
+  display: none;
+}
+
 .add-event-section,
 .dashboard-section {
   min-width: 0;
@@ -379,6 +383,7 @@ body {
   margin: 0 0 10px;
   color: var(--muted);
   font-size: 0.9rem;
+  overflow-wrap: anywhere;
 }
 
 .event-full-date {
@@ -416,7 +421,7 @@ body {
 /* 11. Desktop responsive layout */
 
 @media (min-width: 900px) {
-  .dashboard-layout {
+  .dashboard-layout.form-open {
     grid-template-columns: 340px minmax(0, 1fr);
     align-items: start;
     gap: 40px;

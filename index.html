@@ -40,72 +40,90 @@
     <!-- Dashboard layout -->
     <div class="container dashboard-layout">
 
-      <!-- Add event form -->
-      <section class="add-event-section" id="add-event">
-        <h2 class="section-heading">Create a new event</h2>
-        <p class="section-description">
-          Add something you're looking forward to.
-        </p>
+<!-- Add event form -->
+<section class="add-event-section" id="add-event">
 
-        <form id="event-form">
+  <div id="event-form-container" hidden>
+    <h2 class="section-heading">Create a new event</h2>
+    <p class="section-description">
+      Add something you're looking forward to.
+    </p>
 
-          <div class="form-group">
-            <label for="event-title">Event title</label>
-            <input
-              type="text"
-              id="event-title"
-              name="title"
-              placeholder="e.g. GTA VI Release"
-              required
-            >
-          </div>
+    <form id="event-form">
 
-          <div class="form-group">
-            <label for="event-date">Event date</label>
-            <input
-              type="date"
-              id="event-date"
-              name="date"
-              required
-            >
-          </div>
+      <div class="form-group">
+        <label for="event-title">Event title</label>
+        <input
+          type="text"
+          id="event-title"
+          name="title"
+          placeholder="e.g. GTA VI Release"
+          required
+        >
+      </div>
 
-          <div class="form-group">
-            <label for="event-description">
-              Description <span>(optional)</span>
-            </label>
-            <textarea
-              id="event-description"
-              name="description"
-              placeholder="Add a few details about your event..."
-            ></textarea>
-          </div>
+      <div class="form-group">
+        <label for="event-date">Event date</label>
+        <input
+          type="date"
+          id="event-date"
+          name="date"
+          required
+        >
+      </div>
 
-          <div class="form-group">
-            <label for="event-reminder">Reminder</label>
-            <select id="event-reminder" name="reminder">
-              <option value="No reminder">No reminder</option>
-              <option value="On the day">On the day</option>
-              <option value="1 day before">1 day before</option>
-              <option value="1 week before">1 week before</option>
-            </select>
-          </div>
+      <div class="form-group">
+        <label for="event-description">
+          Description <span>(optional)</span>
+        </label>
+        <textarea
+          id="event-description"
+          name="description"
+          placeholder="Add a few details about your event..."
+        ></textarea>
+      </div>
 
-          <button type="submit" class="button button-primary">
-            Add event
-          </button>
+      <div class="form-group">
+        <label for="event-reminder">Reminder</label>
+        <select id="event-reminder" name="reminder">
+          <option value="No reminder">No reminder</option>
+          <option value="On the day">On the day</option>
+          <option value="1 day before">1 day before</option>
+          <option value="1 week before">1 week before</option>
+        </select>
+      </div>
 
-        </form>
-      </section>
+      <button type="submit" class="button button-primary">
+        Add event
+      </button>
+
+      <button
+        type="button"
+        id="cancel-form-button"
+        class="button"
+      >
+        Cancel
+      </button>
+
+    </form>
+  </div>
+
+</section>
 
       <!-- Upcoming events -->
       <section class="dashboard-section" id="upcoming-events">
 
         <div class="events-heading">
           <h2 class="section-heading">Upcoming events</h2>
-          <a href="#add-event" class="button button-primary">
-            + Add event
-          </a>
+          <button
+  type="button"
+  id="toggle-form-button"
+  class="button button-primary"
+  aria-expanded="false"
+  aria-controls="event-form-container"
+>
+  + Add event
+</button>
         </div>
 
         <!-- Search -->
